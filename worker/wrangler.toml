@@ -1,0 +1,12 @@
+name = "vault-worker"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# Bind your R2 bucket to the worker
+[[r2_buckets]]
+binding = "VAULT_BUCKET"
+bucket_name = "vault-media"
+
+# Environment variables (set secrets via: wrangler secret put VAR_NAME)
+# R2_PUBLIC_URL  → your bucket's public URL (set after enabling public access)
+# ALLOWED_ORIGIN → your Vercel app URL e.g. https://vault-media.vercel.app
